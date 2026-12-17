@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vaga-de-lideranca.vercel.app/sitemap.xml
