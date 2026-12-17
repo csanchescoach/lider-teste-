@@ -278,6 +278,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:.85rem;col
 // ===== CONFIGURAÇÃO =====
 // Os contatos chegam no e-mail abaixo (serviço FormSubmit, sem cadastro).
 var FORM_ENDPOINT = "https://formsubmit.co/ajax/1ac476896c47d93268d21e7c21b535f7";
+// Web3Forms (recomendado): cole aqui a chave (Access Key) que chega no seu e-mail ao se cadastrar em web3forms.com.
+// Com a chave preenchida, os dados do lead vão pelo Web3Forms. Sem ela, vão pelo FormSubmit.
+var WEB3FORMS_KEY = "27a7c7c2-8d96-4df5-aff6-43d4bf72a22e";
 var WHATSAPP_CLAUDIA = "5521975206104";
 // Pixel da Meta (Instagram/Facebook Ads): cole o número do seu pixel entre as aspas.
 // Com ele, o anúncio registra cada contato como "Lead" e aprende a buscar pessoas parecidas.
@@ -342,6 +345,12 @@ var META_PIXEL_ID = "";
   zap.value=o;
  });
  function enviar(obj){
+  if(WEB3FORMS_KEY){
+   var w={access_key:WEB3FORMS_KEY,subject:obj._subject,from_name:"Teste de liderança",botcheck:obj._honey||""};
+   for(var k in obj)if(k.charAt(0)!=="_")w[k]=obj[k];
+   try{fetch("https://api.web3forms.com/submit",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(w)}).catch(function(){});}catch(e){}
+   return;
+  }
   if(!FORM_ENDPOINT)return;
   try{fetch(FORM_ENDPOINT,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(obj)}).catch(function(){});}catch(e){}
  }
