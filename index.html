@@ -114,6 +114,13 @@ input:focus{outline:none;border-color:var(--or)}
 .offer .price{font-size:1.5rem;font-weight:800;color:#fff;line-height:1.2;margin:.4em 0 .7em}
 .offer .price small{display:block;font-size:.8rem;font-weight:500;color:var(--mut)}
 .offer .fine a{color:var(--or2)}
+.talk{border:1.5px solid #25D366;background:#13231a;border-radius:16px;padding:18px;margin-top:6px}
+.talk h3{margin:0 0 6px;font-size:1.1rem}
+.talk p{font-size:.92rem;margin:.3em 0 .9em}
+.btn.wa{background:#25D366;color:#0c2415}
+.btn.wa:hover{box-shadow:0 10px 28px rgba(37,211,102,.35)}
+.offer.alt{border:1px solid var(--line);background:#222;margin-top:14px}
+.btn.ghost{background:none;border:1.5px solid var(--or);color:var(--or2);padding:14px 20px}
 /* Seções */
 section.band{padding:48px 0;border-top:1px solid var(--line)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
@@ -210,11 +217,16 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:.85rem;col
    </div>
    <p id="lvlTxt"></p>
    <ul class="res" id="res"></ul>
-   <div class="offer">
+   <div class="talk">
+    <h3>Quer falar comigo sobre o seu resultado?</h3>
+    <p>Me conte se você está em um processo seletivo agora ou se preparando para o próximo passo. A mensagem já vai pronta, é só enviar.</p>
+    <a class="btn wa" id="waRes" href="https://wa.me/5521975206104" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+   </div>
+   <div class="offer alt">
     <h3>Seu currículo passa nos filtros de IA?</h3>
     <p>Se o seu CV não está otimizado para passar nos filtros de IA (ATS), ele nem chega a ser visto pelo recrutador. Eu reviso o seu CV e otimizo em 48 horas.</p>
     <p class="price"><small>Revisão e otimização do CV para ATS</small>10x de R$ 18,00 <small>no cartão de crédito</small></p>
-    <button class="btn pulse" type="button" id="wantCv">Quero revisar e otimizar meu CV</button>
+    <button class="btn ghost" type="button" id="wantCv">Quero revisar e otimizar meu CV</button>
    </div>
   </div>
 
@@ -254,7 +266,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 36px;font-size:.85rem;col
  <div class="grid3">
   <div class="card"><b>01</b><h3>Seu nível de prontidão</h3><p>Uma nota de 0 a 100% que mostra o quanto o seu perfil já está pronto para disputar uma vaga de líder.</p></div>
   <div class="card"><b>02</b><h3>O que está te tirando da vaga</h3><p>As competências que o recrutador procura e que, hoje, não aparecem no seu currículo ou na sua entrevista.</p></div>
-  <div class="card"><b>03</b><h3>Uma análise com quem seleciona líderes</h3><p>Se quiser, eu analiso o seu perfil com você pelo WhatsApp e indico por onde começar.</p></div>
+  <div class="card"><b>03</b><h3>Qual é o próximo passo</h3><p>Com a nota em mãos, você pode falar comigo pelo WhatsApp e conhecer as opções para se preparar.</p></div>
  </div>
 </div></section>
 
@@ -327,6 +339,7 @@ var META_PIXEL_ID = "";
    setTimeout(function(){show(i+2);if(i===Q.length-1)setTimeout(function(){$("nome").focus({preventScroll:true})},350)},220);
   });
  });
+ $("waRes").addEventListener("click",function(){try{window.va&&window.va("event",{name:"teste_whatsapp"})}catch(e){}if(window.fbq)fbq("track","Contact")});
  $("wantCv").addEventListener("click",function(){show(9)});
  $("cvForm").addEventListener("submit",function(ev){
   var f=$("cvFile").files[0],ok=f&&f.size<=5*1024*1024&&/\.(pdf|docx?)$/i.test(f.name);
@@ -379,6 +392,7 @@ var META_PIXEL_ID = "";
   });
   $("res").innerHTML=li;$("lvl").textContent=lvl;$("lvlTxt").textContent=txt;
   var first=n.split(" ")[0];
+  $("waRes").href="https://wa.me/"+WHATSAPP_CLAUDIA+"?text="+encodeURIComponent("Olá, Claudia! Sou "+n+" ("+cg+"). Fiz o teste de liderança e tirei "+pct+"%."+(gaps.length?" Pontos a desenvolver: "+gaps.join(", ")+".":"")+" Quero falar sobre o meu próximo passo.");
   var linkLead="https://wa.me/55"+z+"?text="+encodeURIComponent("Olá, "+first+"! Aqui é a Claudia Sanches. Vi que você fez o teste de prontidão para liderança e tirou "+pct+"%. Vi também que você é "+cg+". Quer que eu revise e otimize seu CV para os filtros de IA?");
   var dados={"_subject":"Novo lead liderança: "+n+" ("+pct+"%)","_template":"table","_captcha":"false","_honey":$("site").value,
    "Nome":n,"WhatsApp":zap.value,"Cargo atual/último":cg,"Nota":pct+"%","Resultado":lvl,"Pontos a desenvolver":gaps.join(", ")||"nenhum"};
